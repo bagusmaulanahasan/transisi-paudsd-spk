@@ -51,6 +51,7 @@
 
   if (dataAwal) terapkanData(dataAwal);
 
+  // Saat halaman dimuat: tampilkan cache memori dulu, lalu ambil data terbaru dari server.
   onMount(async () => {
     const data = await cachedFetch(CACHE_KEY, ambilData, (dataBaru) => {
       // Jangan timpa pilihan pengguna saat sedang mode edit.
@@ -60,13 +61,14 @@
     if (data && data !== dataAwal) terapkanData(data);
     else if (!data && !anak) notFound = true;
 
+    // Tandai jawaban yang masih menunggu sinkronisasi, lalu coba kirim ke server bila online.
     await muatStatusLokal();
     await sinkronkanPenilaian();
 
     loading = false;
   });
 
-  // Sinkronkan antrean lokal begitu koneksi kembali.
+  // Sinkronkan antrean lokal ke Supabase begitu koneksi internet kembali pulih.
   onMount(() => {
     window.addEventListener('online', sinkronkanPenilaian);
     return () => window.removeEventListener('online', sinkronkanPenilaian);
@@ -75,17 +77,21 @@
   /**
    * Mengirim seluruh jawaban yang tersimpan di perangkat ke tabel detail_penilaian.
    * Kombinasi anak_id + indikator_id yang sama akan ditimpa oleh data terbaru.
+   * Fungsi ini dipanggil otomatis saat sinkronisasi (sinkronkanPenilaian) atau online kembali.
    */
   async function sinkronkanPenilaian() {
+    // Jika sedang offline atau sudah dalam proses sinkronisasi, hentikan.
     if (!navigator.onLine || menyinkronkan) return;
 
     menyinkronkan = true;
     try {
+      // 1. Ambil semua jawaban yang tersimpan di IndexedDB.
       const daftar = await ambilPenilaianOffline();
       if (daftar.length === 0) return;
 
       let adaPerubahan = false;
 
+      // 2. Kirim setiap jawaban ke Supabase secara berurutan.
       for (const item of daftar) {
         const payload = {
           anak_id: item.anak_id,
@@ -103,6 +109,7 @@
           continue;
         }
 
+        // 3. Jika berhasil tersinkron ke server, hapus dari IndexedDB.
         await hapusPenilaianOffline(item.id);
         adaPerubahan = true;
 
@@ -123,7 +130,7 @@
   }
 
   /**
-   * Menandai indikator yang jawabannya masih menunggu sinkronisasi di perangkat.
+   * Menandai indikator yang jawabannya masih menunggu sinkronisasi di perangkat (IndexedDB).
    */
   async function muatStatusLokal() {
     try {
@@ -140,7 +147,7 @@
   }
 
   /**
-   * Mengambil data anak, kelas, master penilaian, dan jawaban seluruh anak sekelas.
+   * Mengambil data master (anak, kelas, kriteria) dari server (Supabase) saat online.
    */
   async function ambilData() {
     const { data: anakData, error: anakError } = await supabase
@@ -252,7 +259,9 @@
 
   /**
    * Menyimpan jawaban indikator yang dipilih lalu menghitung ulang MOORA.
-   * Saat offline, jawaban disimpan ke perangkat dan menunggu sinkronisasi.
+   * Menangani dua mode:
+   * 1. Online: Langsung dikirim ke Supabase (tabel detail_penilaian).
+   * 2. Offline / Gangguan Jaringan: Disimpan sementara ke IndexedDB (perangkat lokal) menunggu sinkronisasi.
    */
   async function pilihJawaban(indikator, opsi) {
     if (!anak) return;
@@ -264,6 +273,7 @@
       poin: opsi.poin
     };
 
+    // Jika perangkat terdeteksi offline secara mandiri, langsung simpan ke IndexedDB lokal.
     if (!navigator.onLine) {
       await simpanJawabanOffline(indikator, payload);
       return;
@@ -271,13 +281,14 @@
 
     menyimpan = indikator.id;
 
+    // Coba simpan ke database (Supabase) via jaringan internet.
     const { error, status } = await supabase
       .from('detail_penilaian')
       .upsert(payload, { onConflict: 'anak_id,indikator_id' });
 
     if (error) {
-      // navigator.onLine bisa tetap true walau internet tidak terjangkau.
-      // Bila kegagalannya di level jaringan, simpan ke perangkat agar tidak hilang.
+      // Jika error disebabkan kegagalan jaringan (walau navigator.onLine bernilai true),
+      // fallback simpan ke perangkat (IndexedDB) agar data pengguna tidak hilang.
       if (gagalKarenaJaringan(error, status)) {
         await simpanJawabanOffline(indikator, payload);
       } else {
@@ -290,6 +301,7 @@
 
     notifySuccess('Berhasil menyimpan penilaian.');
 
+    // Catat ke state dan cache lokal aplikasi
     catatJawabanLokal(payload);
 
     menyimpan = null;
@@ -312,18 +324,21 @@
   }
 
   /**
-   * Menyimpan jawaban ke IndexedDB saat offline dan menandainya belum tersinkron.
+   * Menyimpan jawaban ke IndexedDB (penyimpanan lokal browser) saat offline
+   * dan menandainya belum tersinkron ke server.
    * @param {Object} indikator - Indikator yang dijawab.
    * @param {Object} payload - Data jawaban yang akan dikirim ke Supabase saat online.
    */
   async function simpanJawabanOffline(indikator, payload) {
     try {
+      // Tulis jawaban ke object store IndexedDB sebagai antrean sinkronisasi.
       await simpanPenilaianOffline(payload);
     } catch (error) {
       notifyError('Gagal menyimpan jawaban di perangkat: ' + (error?.message || 'penyimpanan lokal tidak tersedia'));
       return;
     }
 
+    // Perbarui tampilan dan beri status "menunggu sinkronisasi" pada indikator ini.
     catatJawabanLokal(payload);
     statusLokal = { ...statusLokal, [indikator.id]: 'menunggu_sinkronisasi' };
   }
@@ -333,6 +348,7 @@
    * @param {Object} payload - Data jawaban.
    */
   function catatJawabanLokal(payload) {
+    // Perbarui jawaban di state: timpa bila sudah ada, tambah bila indikator baru.
     const index = jawabanList.findIndex(
       (jawaban) => jawaban.anak_id === payload.anak_id && jawaban.indikator_id === payload.indikator_id
     );
@@ -360,6 +376,7 @@
     // Status penilaian di dashboard berubah, jadi cache dashboard dibuang.
     invalidateCache('dashboard');
 
+    // Hitung ulang AHP/MOORA dari jawaban terbaru tanpa memanggil jaringan.
     hitungUlang();
   }
 
