@@ -1,6 +1,7 @@
 <script>
   import Card from '$lib/components/ui/Card.svelte';
   import Button from '$lib/components/ui/Button.svelte';
+  import InisialKriteria from '$lib/components/ui/InisialKriteria.svelte';
   import { formatAngka } from '$lib/utils/angka';
   import { Edit2, Save, CheckCircle2, AlertCircle, Scale } from 'lucide-svelte';
 
@@ -73,7 +74,9 @@
         <tr class="bg-slate-50 text-slate-500 font-bold uppercase tracking-wider">
           <th class="p-3 text-left border border-slate-200">Kriteria</th>
           {#each kriteriaList as k}
-            <th class="p-3 border border-slate-200">{k.inisial}</th>
+            <th class="p-3 border border-slate-200">
+              <InisialKriteria inisial={k.inisial} nama={k.nama} />
+            </th>
           {/each}
           <th class="p-3 border border-slate-200 bg-blue-50/50">BOBOT (Wⱼ)</th>
         </tr>
@@ -82,7 +85,7 @@
         {#each kriteriaList as ki, i}
           <tr>
             <td class="p-3 text-left font-bold text-slate-800 border border-slate-200 bg-slate-50/50">
-              {ki.inisial} 
+              <InisialKriteria inisial={ki.inisial} nama={ki.nama} />
             </td>
             {#each kriteriaList as kj, j}
               <td class="p-2 border border-slate-200">

@@ -283,7 +283,7 @@
   <!-- Header Halaman -->
   <PageHeader
     title="Penilaian Anak & Perankingan MOORA"
-    subtitle="Pilih kelas, lalu klik Lihat pada baris anak untuk membuka penilaian. Tampilan awal hanya baca."
+    subtitle="Pilih kelas, lalu klik Lihat pada baris anak untuk membuka penilaian."
   >
     <svelte:fragment slot="action">
       <span class="inline-flex items-center gap-1.5 px-3 py-2 bg-emerald-50 border border-emerald-100 text-emerald-700 rounded-xl text-[11px] font-bold w-fit">

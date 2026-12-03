@@ -2,6 +2,7 @@
   import Card from '$lib/components/ui/Card.svelte';
   import Button from '$lib/components/ui/Button.svelte';
   import Table from '$lib/components/ui/Table.svelte';
+  import InisialKriteria from '$lib/components/ui/InisialKriteria.svelte';
   import { formatAngka } from '$lib/utils/angka';
   import { Plus, Trash2, Edit2, ListTree } from 'lucide-svelte';
 
@@ -47,7 +48,9 @@
     >
       <svelte:fragment slot="cell" let:item let:index let:col>
         {#if col.key === 'inisial'}
-          <span class="font-extrabold ">{item.inisial}</span>
+          <InisialKriteria inisial={item.inisial} nama={item.nama}>
+            <span class="font-extrabold ">{item.inisial}</span>
+          </InisialKriteria>
         {:else if col.key === 'nama'}
           <span class="font-bold text-slate-800">{item.nama}</span>
         {:else if col.key === 'jenis'}

@@ -1,5 +1,6 @@
 <script>
   import Card from '$lib/components/ui/Card.svelte';
+  import InisialKriteria from '$lib/components/ui/InisialKriteria.svelte';
   import { CheckCircle2, AlertCircle, ClipboardList, Filter } from 'lucide-svelte';
   import { getKategoriNilai } from '$lib/spk/moora';
   import { formatAngka } from '$lib/utils/angka';
@@ -119,7 +120,7 @@
         <h2 class="text-lg font-bold text-slate-900 tracking-tight">Profil Kebutuhan</h2>
         <p class="text-xs text-slate-500 mt-1 leading-relaxed">
           {#if readOnly}
-            Mode hanya baca — Kepala Sekolah dapat melihat jawaban tanpa mengubahnya.
+            Mode hanya baca — jawaban ditampilkan tanpa bisa diubah.
           {:else if modeEdit}
             Mode edit — setiap jawaban yang dipilih langsung tersimpan otomatis.
           {:else}
@@ -183,9 +184,11 @@
             <!-- Judul kriteria: kiri = nama kriteria, kanan = ternilai & nilai -->
             <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-slate-100 pb-3">
               <div class="flex items-center gap-2 min-w-0">
-                <span class="inline-flex items-center px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider bg-blue-50 text-blue-700 border border-blue-100">
-                  {kriteria.inisial}
-                </span>
+                <InisialKriteria inisial={kriteria.inisial} nama={kriteria.nama}>
+                  <span class="inline-flex items-center px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider bg-blue-50 text-blue-700 border border-blue-100">
+                    {kriteria.inisial}
+                  </span>
+                </InisialKriteria>
                 <h3 class="text-sm font-bold text-slate-900">{kriteria.nama}</h3>
               </div>
               <div class="flex items-center gap-2 text-[11px] font-semibold whitespace-nowrap">
@@ -226,7 +229,7 @@
   <div class="px-6 py-4 bg-slate-50/50 border-t border-slate-100">
     <p class="text-[11px] text-slate-500 font-medium leading-relaxed">
       {#if readOnly}
-        Tampilan hanya baca untuk Kepala Sekolah. Jawaban hanya dapat diubah oleh Tim Pendidik.
+        Tampilan hanya baca. Jawaban tidak dapat diubah pada mode ini.
       {:else if modeEdit}
         Jawaban disimpan otomatis setiap kali dipilih. Nilai Yi dan ranking seluruh anak di kelas ini ikut diperbarui.
       {:else}

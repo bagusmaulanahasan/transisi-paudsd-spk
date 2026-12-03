@@ -205,12 +205,10 @@
           <h2 class="text-lg font-bold text-slate-900 tracking-tight">Daftar Kelas & Status MOORA</h2>
           <p class="text-xs text-slate-500 mt-0.5">Pantau progres penilaian transisi PAUD ke SD per kelas.</p>
         </div>
-        {#if userRole !== 'kepsek'}
-          <a href="/penilaian" class="text-xs font-bold text-blue-600 hover:bg-blue-50 px-3 py-1.5 rounded-lg transition flex items-center space-x-1.5 w-fit">
-            <span>Buka Penilaian</span>
-            <ArrowRight class="w-3.5 h-3.5" />
-          </a>
-        {/if}
+        <a href="/penilaian" class="text-xs font-bold text-blue-600 hover:bg-blue-50 px-3 py-1.5 rounded-lg transition flex items-center space-x-1.5 w-fit">
+          <span>Buka Penilaian</span>
+          <ArrowRight class="w-3.5 h-3.5" />
+        </a>
       </div>
 
       <div class="overflow-x-auto overflow-y-hidden">
@@ -256,7 +254,7 @@
                       <a href={`/laporan?kelas=${kelas.id}`} class="inline-flex px-4 py-1.5 bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white border border-blue-100 rounded-xl text-[11px] font-bold transition shadow-sm">
                         Lihat Laporan
                       </a>
-                    {:else if userRole === 'tim_pendidik'}
+                    {:else if userRole === 'tim_pendidik' || userRole === 'kepsek'}
                       <a href={`/penilaian?kelas=${kelas.id}`} class="inline-flex px-4 py-1.5 bg-slate-900 text-white hover:bg-blue-600 rounded-xl text-[11px] font-bold transition shadow-sm">
                         Mulai Penilaian
                       </a>

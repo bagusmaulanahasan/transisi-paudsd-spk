@@ -2,6 +2,7 @@
   import Card from '$lib/components/ui/Card.svelte';
   import Table from '$lib/components/ui/Table.svelte';
   import EmptyState from '$lib/components/ui/EmptyState.svelte';
+  import InisialKriteria from '$lib/components/ui/InisialKriteria.svelte';
   import { Trophy, Users, Eye, AlertCircle } from 'lucide-svelte';
   import { getKategoriNilai } from '$lib/spk/moora';
   import { formatAngka } from '$lib/utils/angka';
@@ -115,7 +116,7 @@
     <div class="flex flex-wrap sm:columns-2 gap-2">
       {#each kriteriaList as kriteria, index (kriteria.id)}
         <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider bg-slate-100 text-slate-600 border border-slate-200">
-          {kriteria.inisial}: {formatAngka(bobot[index], 4)}
+          <InisialKriteria inisial={kriteria.inisial} nama={kriteria.nama} />: {formatAngka(bobot[index], 4)}
           <span class="text-slate-400">({kriteria.jenis})</span>
         </span>
       {/each}
@@ -135,7 +136,7 @@
             { key: 'no', label: 'No.', class: 'w-12 sm:w-16' },
             { key: 'identitas', label: labelIdentitas, class: 'w-24 lg:w-40' },
             { key: 'aksi_mobile', label: 'Aksi', class: 'text-center whitespace-nowrap lg:hidden' },
-            ...kriteriaList.map(k => ({ key: 'k_' + k.id, label: k.inisial, class: 'text-center' })),
+            ...kriteriaList.map(k => ({ key: 'k_' + k.id, label: k.inisial, inisial: k.inisial, nama: k.nama, class: 'text-center' })),
             { key: 'yi', label: 'Nilai Yi', class: 'text-center whitespace-nowrap' },
             { key: 'ranking', label: 'Ranking', class: 'text-center whitespace-nowrap' },
             { key: 'aksi', label: 'Aksi', class: 'text-center whitespace-nowrap hidden lg:table-cell' }
@@ -156,6 +157,8 @@
           <svelte:fragment slot="header" let:col>
             {#if col.key === 'identitas'}
               <FilterTampilanNama variant="header" />
+            {:else if col.inisial}
+              <InisialKriteria inisial={col.inisial} nama={col.nama} />
             {:else}
               {col.label}
             {/if}

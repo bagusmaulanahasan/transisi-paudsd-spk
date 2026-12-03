@@ -1,6 +1,7 @@
 <script>
   import Card from '$lib/components/ui/Card.svelte';
   import Button from '$lib/components/ui/Button.svelte';
+  import InisialKriteria from '$lib/components/ui/InisialKriteria.svelte';
   import {
     Plus,
     Trash2,
@@ -89,9 +90,11 @@
                 <span class="inline-flex items-center px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider bg-blue-50 text-blue-700 border border-blue-100">
                   Pertanyaan #{index + 1}
                 </span>
-                <span class="inline-flex items-center px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider bg-white text-slate-500 border border-slate-200">
-                  {kriteriaAktif?.inisial}
-                </span>
+                <InisialKriteria inisial={kriteriaAktif?.inisial ?? ''} nama={kriteriaAktif?.nama ?? ''}>
+                  <span class="inline-flex items-center px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider bg-white text-slate-500 border border-slate-200">
+                    {kriteriaAktif?.inisial}
+                  </span>
+                </InisialKriteria>
               </div>
               <p class="text-sm font-medium text-slate-900 leading-relaxed break-words">{item.pertanyaan}</p>
             </div>
