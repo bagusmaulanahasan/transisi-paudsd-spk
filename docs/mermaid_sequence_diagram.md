@@ -2,6 +2,24 @@
 
 Alur mengikuti activity diagram. Simbol: Halaman (*boundary*), Sistem (*control*), Database (*entity*). Gaya diatur lewat config Mermaid.
 
+
+## Theme
+```
+    {
+      "theme": "base",
+      "themeVariables": {
+        "actorBorder": "#000000",
+        "actorBkg": "#ffffff",
+        "actorTextColor": "#000000",
+        "signalColor": "#000000",
+        "signalTextColor": "#000000",
+        "activationBkgColor": "#ffffff",
+        "activationBorderColor": "#000000"
+      },
+      "themeCSS": ".actor-line { stroke-dasharray: 5 5; stroke: #000000; }"
+    }
+```
+
 ## 1. Sequence Diagram Login
 
 ```
@@ -123,6 +141,7 @@ sequenceDiagram
     actor U as Kepala Sekolah / Tim Pendidik
     participant UI@{ "type": "boundary" } as Halaman Penilaian
     participant SIS@{ "type": "control" } as Sistem
+    participant IDB@{ "type": "entity" } as IndexedDB
     participant DB@{ "type": "entity" } as Database
 
     activate U
@@ -146,6 +165,16 @@ sequenceDiagram
     UI-->>U: Menampilkan indikator penilaian
     U->>UI: Mengisi indikator penilaian per kriteria
     UI->>+SIS: Mengirim hasil penilaian
+    SIS->>SIS: Mengecek koneksi internet
+
+    alt Tidak terhubung ke internet
+        SIS->>+IDB: Menyimpan hasil perubahan
+        IDB-->>-SIS: Data tersimpan di perangkat
+        SIS-->>UI: Status penyimpanan lokal
+        UI-->>U: Menampilkan pesan "Tersimpan di perangkat, menunggu sinkronisasi"
+        SIS->>SIS: Menunggu hingga terhubung ke internet
+    end
+
     SIS->>SIS: Melakukan perhitungan MOORA
     SIS->>+DB: Menyimpan penilaian dan hasil perhitungan
     DB-->>-SIS: Data berhasil disimpan
@@ -243,12 +272,12 @@ sequenceDiagram
     U->>UI: Mengisi matriks perbandingan AHP
     UI->>+SIS: Mengirim matriks perbandingan
     SIS->>SIS: Menghitung bobot dan rasio konsistensi (CR)
-    alt CR < 0,10
+    alt CR <= 0,10
         SIS->>+DB: Memperbarui data pembobotan kriteria
         DB-->>-SIS: Data berhasil diperbarui
         SIS-->>UI: Pembobotan berhasil
         UI-->>U: Menampilkan bobot kriteria
-    else CR >= 0,10
+    else CR > 0,10
         SIS-->>UI: Matriks tidak konsisten
         UI-->>U: Menampilkan pesan agar mengisi ulang matriks
     end

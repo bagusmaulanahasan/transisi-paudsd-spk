@@ -662,6 +662,12 @@
     const kritHead = (n) => `<div class="kh"><div><span class="chip">C${n}</span> <b>${ph('Nama Kriteria')}</b></div><div><span class="chip">Ternilai ${ph('..')}/${ph('..')} Indikator</span><span class="chip">Nilai ${ph('0,0000')} · ${ph('Kategori')}</span></div></div>`;
     const idCard = (edit) => `<div class="card"><div class="ch"><div><span class="ico t" style="width:40px;height:40px"></span><span class="lab">${ph('KELAS — TAHUN AJARAN')}</span><div class="ct" style="font-size:20px;margin:4px 0 4px 52px">${edit ? '*****' : ph('Nama Anak')} <span class="ico t" style="margin-left:8px" title="Tampilkan / sembunyikan nama">${edit ? '⊘' : '◉'}</span></div><div style="margin-left:52px"><span class="chip">KODE: ${ph('B3-xx')}</span><span class="chip">PANGGILAN: ${edit ? '*****' : ph('....')}</span><span class="chip">${edit ? 'MODE EDIT' : 'MODE LIHAT'}</span></div></div>${edit ? `<span class="btn">✓ Selesai</span>` : `<span class="chip">Hanya baca</span>`}</div>
 <div class="fnt" style="margin:0">Ikon mata: nama lengkap & nama panggilan tampil (default). Klik → mata tercoret, keduanya diganti *****. Kode anak tetap tampil.</div></div>`;
+    // Kartu "Informasi Capaian": arti poin penilaian (sama pada mode lihat dan mode edit)
+    const infoCapaian = `<div class="card"><div class="ch"><div><span class="ico"></span><span class="ct">Informasi Capaian</span><div class="cs" style="margin-left:30px">Keterangan poin penilaian untuk setiap indikator.</div></div></div>
+<table><tr><th style="width:70px">POIN</th><th style="width:180px">KETERANGAN</th><th>DESKRIPSI</th></tr>
+<tr><td><span class="chip">1</span></td><td><b>Sudah Bisa</b></td><td>${ph('Deskripsi capaian')}</td></tr>
+<tr><td><span class="chip">2</span></td><td><b>Mulai Bisa</b></td><td>${ph('Deskripsi capaian')}</td></tr>
+<tr><td><span class="chip">3</span></td><td><b>Belum Bisa</b></td><td>${ph('Deskripsi capaian')}</td></tr></table></div>`;
     const filterSel = `<span class="sel" style="min-width:150px;margin-left:4px"><span style="color:#777">▽</span> Semua (${ph('..')})</span>`;
 
     // ---- 6a. Mode LIHAT (role: Kepala Sekolah) ----
@@ -669,7 +675,8 @@
 ${idCard(false)}
 <div class="info">◉ Halaman ini ditampilkan dalam mode <b>Read-Only (Kepala Sekolah)</b>.</div>
 <div class="stats"><div class="card"><div class="lab">NILAI YI</div><div class="val">—</div><div class="cs" style="margin-top:6px">Jawaban belum lengkap (${ph('..')}/${ph('..')} indikator).</div></div><div class="card"><div class="lab">RANKING</div><div class="val">—</div><div class="cs" style="margin-top:6px">Belum masuk ranking karena jawaban belum lengkap.</div></div></div>
-<div class="card"><div class="ch"><div><span class="ico"></span><span class="ct">Jawaban Penilaian</span><div class="cs" style="margin-left:30px">Mode hanya baca — Kepala Sekolah dapat melihat jawaban tanpa mengubahnya.</div></div><div><span class="chip">Ternilai ${ph('..')}/${ph('..')} Indikator</span><span class="chip">⚠ Belum lengkap</span>${filterSel}</div></div>
+${infoCapaian}
+<div class="card"><div class="ch"><div><span class="ico"></span><span class="ct">Profil Kebutuhan</span><div class="cs" style="margin-left:30px">Mode hanya baca — Kepala Sekolah dapat melihat jawaban tanpa mengubahnya.</div></div><div><span class="chip">Ternilai ${ph('..')}/${ph('..')} Indikator</span><span class="chip">⚠ Belum lengkap</span>${filterSel}</div></div>
 ${kritHead(1)}
 <table><tr><th style="width:70px">NO.</th><th>INDIKATOR</th><th class="c" style="width:110px">SUDAH BISA</th><th class="c" style="width:110px">MULAI BISA</th><th class="c" style="width:110px">BELUM BISA</th></tr>
 <tr><td><span class="chip">C1.1</span></td><td>${ph('Teks indikator penilaian')}</td><td class="c"><span class="cb"></span></td><td class="c"><span class="cb"></span></td><td class="c"><span class="cb on">✓</span></td></tr>
@@ -684,7 +691,8 @@ ${kritHead(1)}
     S.nilaiEdit = shell('nilai', `<div class="back">← Kembali ke Daftar Penilaian</div>
 ${idCard(true)}
 <div class="stats"><div class="card"><div class="lab">NILAI YI</div><div class="val">${ph('0,0000')}</div><div class="cs" style="margin-top:6px">Nilai optimasi MOORA, dibulatkan 4 angka di belakang koma.</div></div><div class="card"><div class="lab">RANKING</div><div class="val">${ph('#')}</div><div class="cs" style="margin-top:6px">Peringkat dari ${ph('..')} anak yang jawabannya lengkap.</div></div></div>
-<div class="card"><div class="ch"><div><span class="ico"></span><span class="ct">Jawaban Penilaian</span><div class="cs" style="margin-left:30px">Mode edit — setiap jawaban yang dipilih langsung tersimpan otomatis.</div></div><div><span class="chip">Ternilai ${ph('..')}/${ph('..')} Indikator</span><span class="chip">✓ Lengkap</span>${filterSel}</div></div>
+${infoCapaian}
+<div class="card"><div class="ch"><div><span class="ico"></span><span class="ct">Profil Kebutuhan</span><div class="cs" style="margin-left:30px">Mode edit — setiap jawaban yang dipilih langsung tersimpan otomatis.</div></div><div><span class="chip">Ternilai ${ph('..')}/${ph('..')} Indikator</span><span class="chip">✓ Lengkap</span>${filterSel}</div></div>
 ${kritHead(1)}
 <div class="item"><span class="chip">C1.1</span> ${ph('Teks indikator penilaian')}<div style="margin-top:8px">${opsi('Sudah Bisa')}</div></div>
 <div class="item"><span class="chip">C1.2</span> ${ph('Teks indikator penilaian')}<div style="margin-top:8px">${opsi('Mulai Bisa')}</div><div style="margin-top:8px"><span class="chip">✓ TERSINKRON</span></div></div>
@@ -722,7 +730,7 @@ ${kritHead(1)}
     B.ind = `<h1>Kelola Opsi Jawaban & Indikator Penilaian</h1><p class="sub">Atur skala jawaban baku untuk semua kriteria, lalu susun pertanyaan observasi per kriteria.</p>
 <div class="card"><div class="ch"><div><span class="ico"></span><span class="ct">Opsi Jawaban</span><div class="cs" style="margin-left:30px">Skala penilaian baku yang berlaku untuk <b>semua kriteria & indikator</b>.</div></div><div><span class="chip">Total: ${ph('..')} Opsi</span> <span class="btn">+ Tambah Opsi</span></div></div>
 <table><tr><th>NO.</th><th>TEKS OPSI</th><th>KETERANGAN</th><th class="c">POIN PENILAIAN (SKOR KEBUTUHAN)</th><th class="r">AKSI</th></tr>${trs(3, `<td>${ph('1')}</td><td>${ph('Teks Opsi')}</td><td>${ph('Keterangan opsi jawaban')}</td><td class="c">${ph('x')}</td><td class="r"><span class="btn o s">Ubah</span> <span class="btn s">Hapus</span></td>`)}</table></div>
-<div class="card"><div class="ch"><div><span class="ico"></span><span class="ct">Kelola Indikator Pertanyaan</span><div class="cs" style="margin-left:30px">Daftar pertanyaan observasi mengikuti kriteria yang dipilih pada dropdown di bawah.</div></div><span class="btn">+ Tambah Indikator</span></div>
+<div class="card"><div class="ch"><div><span class="ico"></span><span class="ct">Kelola Indikator Penilaian</span><div class="cs" style="margin-left:30px">Daftar pertanyaan observasi mengikuti kriteria yang dipilih pada dropdown di bawah.</div></div><span class="btn">+ Tambah Indikator</span></div>
 <div class="note" style="display:flex;justify-content:space-between;align-items:center;margin:0 0 10px"><div><span class="lab">PILIH KRITERIA PENILAIAN</span> &nbsp; <span class="sel">${ph('C1 — Nama Kriteria')}</span></div><span class="chip">Total: ${ph('..')} Indikator</span></div>
 ${[1, 2, 3].map(i => `<div class="item" style="display:flex;justify-content:space-between;align-items:center"><div><span class="chip">PERTANYAAN #${i}</span><span class="chip">C1</span><div style="margin-top:6px">${ph('Teks indikator penilaian')}</div></div><div>${act2}</div></div>`).join('')}</div>`;
     S.ind = shell('ind', B.ind);
