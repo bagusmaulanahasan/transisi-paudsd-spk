@@ -30,51 +30,6 @@ function bulat(nilai) {
  * @param {number} [maxPoin=3] - Poin terbesar skala.
  * @returns {{ label: string, warna: string, bgClass: string, textClass: string, borderClass: string, badgeClass: string }}
  */
-// export function getKategoriNilai(nilai, minPoin = 1, maxPoin = 3) {
-//   if (nilai === null || nilai === undefined || isNaN(nilai) || nilai === 0) {
-//     return {
-//       label: '—',
-//       warna: 'slate',
-//       bgClass: 'bg-slate-100',
-//       textClass: 'text-slate-500',
-//       borderClass: 'border-slate-200',
-//       badgeClass: 'bg-slate-100 text-slate-500 border-slate-200'
-//     };
-//   }
-
-//   const rentang = (maxPoin - minPoin) / 3;
-//   const batasRendah = bulat(minPoin + rentang);
-//   const batasSedang = bulat(minPoin + 2 * rentang);
-
-//   if (nilai <= batasRendah) {
-//     return {
-//       label: 'Rendah',
-//       warna: 'hijau',
-//       bgClass: 'bg-emerald-50',
-//       textClass: 'text-emerald-700',
-//       borderClass: 'border-emerald-200',
-//       badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200'
-//     };
-//   } else if (nilai <= batasSedang) {
-//     return {
-//       label: 'Sedang',
-//       warna: 'kuning',
-//       bgClass: 'bg-amber-50',
-//       textClass: 'text-amber-700',
-//       borderClass: 'border-amber-200',
-//       badgeClass: 'bg-amber-50 text-amber-700 border-amber-200'
-//     };
-//   } else {
-//     return {
-//       label: 'Tinggi',
-//       warna: 'merah',
-//       bgClass: 'bg-rose-50',
-//       textClass: 'text-rose-700',
-//       borderClass: 'border-rose-200',
-//       badgeClass: 'bg-rose-50 text-rose-700 border-rose-200'
-//     };
-//   }
-// }
 
 export function getKategoriNilai(nilai, minPoin = 1, maxPoin = 3) {
   if (nilai === null || nilai === undefined || isNaN(nilai) || nilai === 0) {
@@ -299,6 +254,7 @@ export function getMooraDetail({
   bobot = [],
   ahpSiap = true,
 }) {
+  // 1. Menyusun matriks keputusan X dengan m alternatif dan n kriteria
   const keputusan = susunMatriksKeputusan(
     anakList,
     kriteriaList,
@@ -325,6 +281,7 @@ export function getMooraDetail({
   const numKriteria = kriteriaList.length;
   const pembagi = new Array(numKriteria).fill(0);
 
+  // 2. Menormalisasi dengan pembagi akar jumlah kuadrat tiap kriteria
   for (let j = 0; j < numKriteria; j++) {
     let sumSq = 0;
     for (let i = 0; i < matriksLengkap.length; i++) {
@@ -334,10 +291,13 @@ export function getMooraDetail({
   }
 
   const normalisasi = normalisasiMatriks(matriksLengkap);
+
+  // 3. Menghitung nilai normalisasi terbobot dengan bobot wj dari AHP
   const berbobot = normalisasi.map((baris) =>
     baris.map((nilai, j) => bulat(nilai * (bobot[j] ?? 0)))
   );
 
+  // 4. Menghitung nilai optimasi Yi (jumlah kriteria benefit dikurangi jumlah kriteria cost)
   const hasilAkhir = lengkap.map((baris, index) => {
     const rowNorm = normalisasi[index];
     const rowW = berbobot[index];
@@ -366,6 +326,7 @@ export function getMooraDetail({
     };
   });
 
+  // 5. Mengurutkan alternatif dari Yi terbesar ke terkecil
   hasilAkhir.sort((a, b) => b.yi - a.yi);
   hasilAkhir.forEach((baris, index) => {
     const sebelumnya = hasilAkhir[index - 1];

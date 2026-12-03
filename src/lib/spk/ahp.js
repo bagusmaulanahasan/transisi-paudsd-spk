@@ -136,6 +136,8 @@ export function susunMatriksPerbandingan(kriteriaList, perbandinganList) {
     const atas = bulat(1 / nilai);
     matrix[j][i] = atas;
     matrix[i][j] = bulat(1 / atas);
+    // matrix[i][j] = nilai;
+    // matrix[j][i] = bulat(1 / nilai);
     terpakai.add(kunci);
   }
 
@@ -221,10 +223,9 @@ export function getAHPDetail(matrix) {
     };
   }
 
-  // 1. Setiap elemen matriks a_ij dibulatkan 4 desimal
+  // 1. Menyusun matriks perbandingan berpasangan A dan menjumlahkan kolomnya
   const roundedMatrix = matrix.map((row) => row.map(bulat));
 
-  // 2. Jumlah tiap kolom
   const colSums = new Array(n).fill(0);
   for (let j = 0; j < n; j++) {
     let sum = 0;
@@ -234,7 +235,7 @@ export function getAHPDetail(matrix) {
     colSums[j] = bulat(sum);
   }
 
-  // 3. Matriks normalisasi
+  // 2. Menormalisasi matriks dengan membagi setiap elemen dengan jumlah kolomnya
   const normalizedMatrix = Array.from({ length: n }, () => new Array(n).fill(0));
   const w = new Array(n).fill(0);
 
@@ -245,10 +246,11 @@ export function getAHPDetail(matrix) {
       normalizedMatrix[i][j] = normVal;
       rowSum += normVal;
     }
+    // 3. Menghitung bobot prioritas sebagai rata-rata baris matriks ternormalisasi
     w[i] = bulat(rowSum / n);
   }
 
-  // 4. Vektor (A · w)_i dan λmax
+  // 4. Menghitung vektor jumlah terbobot (perkalian matriks A dengan vektor bobot w)
   const awVector = new Array(n).fill(0);
   let lambdaSum = 0;
   for (let i = 0; i < n; i++) {
@@ -259,11 +261,13 @@ export function getAHPDetail(matrix) {
     awVector[i] = bulat(aw);
     lambdaSum += bulat(awVector[i] / w[i]);
   }
+  // 5. Menghitung nilai eigen maksimum
   const lambdaMax = bulat(lambdaSum / n);
 
-  // 5. CI, RI, CR
+  // 6. Menghitung Consistency Index (CI)
   const ci = bulat((lambdaMax - n) / (n - 1));
   const ri = RANDOM_INDEX[n] || 0;
+  // 7. Menghitung Consistency Ratio (CR)
   const cr = ri ? bulat(ci / ri) : 0;
 
   return {
