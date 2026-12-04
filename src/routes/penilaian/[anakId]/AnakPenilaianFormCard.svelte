@@ -53,8 +53,9 @@
   $: ringkasan = indikatorPerKriteria.map((kriteria) => ringkas(kriteria, jawabanAnakMap));
 
   // ---- Filter capaian & Urutan Opsi ----
-  // Selalu urutkan opsi berdasarkan poin terkecil ke terbesar (Opsi A).
-  $: opsiListSorted = [...opsiList].sort((a, b) => Number(a.poin) - Number(b.poin));
+  // Urutkan dari poin terbesar ke terkecil (Belum Bisa=3, Mulai Bisa=2, Sudah Bisa=1)
+  // supaya tampil dari kiri ke kanan: Belum Bisa -> Mulai Bisa -> Sudah Bisa.
+  $: opsiListSorted = [...opsiList].sort((a, b) => Number(b.poin) - Number(a.poin));
 
   $: semuaIndikator = indikatorPerKriteria.flatMap((kriteria) => kriteria.indikator || []);
 
