@@ -64,7 +64,7 @@
 
     {#if openSteps.A1}
       <div class="p-4 space-y-4 bg-white border-t border-slate-200 text-xs">
-        <p class="text-slate-600">Rumus: Baris i dibandingkan dengan kolom j. Total per kolom (Cⱼ) dihitung di bagian bawah.</p>
+        <p class="text-slate-600">Rumus: Baris i dibandingkan dengan kolom j. Total per kolom (Sⱼ) dihitung di bagian bawah.</p>
         <div class="overflow-x-auto">
           <table class="w-full text-center border-collapse border border-slate-200">
             <thead>
@@ -89,7 +89,7 @@
                 </tr>
               {/each}
               <tr class="bg-blue-50 font-bold text-blue-900">
-                <td class="p-2 border border-slate-200 text-left">Jumlah Kolom (Cⱼ)</td>
+                <td class="p-2 border border-slate-200 text-left">Jumlah Kolom (Sⱼ)</td>
                 {#each ahpDetail?.colSums || [] as sum}
                   <td class="p-2 border border-slate-200">{formatAngka(sum, 4)}</td>
                 {/each}
@@ -117,7 +117,7 @@
 
     {#if openSteps.A2}
       <div class="p-4 space-y-4 bg-white border-t border-slate-200 text-xs">
-        <p class="text-slate-600">Rumus: a'ᵢⱼ = aᵢⱼ / Cⱼ. Setiap elemen dibagi dengan total kolomnya masing-masing.</p>
+        <p class="text-slate-600">Rumus: a'ᵢⱼ = aᵢⱼ / Sⱼ. Setiap elemen dibagi dengan total kolomnya masing-masing.</p>
         <div class="overflow-x-auto">
           <table class="w-full text-center border-collapse border border-slate-200">
             <thead>
