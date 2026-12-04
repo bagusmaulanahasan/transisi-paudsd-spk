@@ -52,9 +52,9 @@
 
   $: ringkasan = indikatorPerKriteria.map((kriteria) => ringkas(kriteria, jawabanAnakMap));
 
-  // ---- Filter capaian ----
-  // Urutan dropdown: dari poin terkecil (belum bisa) ke terbesar (sudah bisa).
-  $: opsiUrut = [...opsiList].sort((a, b) => Number(b.poin) - Number(a.poin));
+  // ---- Filter capaian & Urutan Opsi ----
+  // Selalu urutkan opsi berdasarkan poin terkecil ke terbesar (Opsi A).
+  $: opsiListSorted = [...opsiList].sort((a, b) => Number(a.poin) - Number(b.poin));
 
   $: semuaIndikator = indikatorPerKriteria.flatMap((kriteria) => kriteria.indikator || []);
 
@@ -154,7 +154,7 @@
           >
             <option value="semua">Semua ({jumlah.semua})</option>
             <option disabled>──────────</option>
-            {#each opsiUrut as opsi (opsi.id)}
+            {#each opsiListSorted as opsi (opsi.id)}
               <option value={String(opsi.id)}>{opsi.opsi} ({jumlah.perOpsi[opsi.id] ?? 0})</option>
             {/each}
             <option disabled>──────────</option>
@@ -205,7 +205,7 @@
             {#if modeEdit}
               <KriteriaPenilaianForm
                 {kriteria}
-                {opsiList}
+                opsiList={opsiListSorted}
                 {menyimpan}
                 {jawabanAnakMap}
                 {statusLokal}
@@ -215,7 +215,7 @@
             {:else}
               <KriteriaPenilaianTabel
                 {kriteria}
-                {opsiList}
+                opsiList={opsiListSorted}
                 {jawabanAnakMap}
                 filterId={filterCapaian === 'semua' ? null : tampil[kriteriaIndex]}
               />
