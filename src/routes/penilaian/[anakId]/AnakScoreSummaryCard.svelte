@@ -35,7 +35,7 @@
   <Card className="p-5 md:p-6">
     <div class="flex items-center justify-between gap-3">
       <div>
-        <p class="text-[11px] font-extrabold uppercase tracking-widest text-slate-400">Ranking</p>
+        <p class="text-[11px] font-extrabold uppercase tracking-widest text-slate-400">Urutan Prioritas</p>
         <p class="text-3xl font-extrabold text-slate-900 tracking-tight mt-1">
           {barisSaya && barisSaya.ranking !== null ? `#${barisSaya.ranking}` : '—'}
         </p>
@@ -46,13 +46,13 @@
     </div>
     <p class="text-[11px] font-medium text-slate-500 mt-3 leading-relaxed">
       {#if !ahpSiap}
-        Ranking menunggu bobot AHP yang konsisten.
+        Urutan Prioritas menunggu bobot AHP yang konsisten.
       {:else if barisSaya && !barisSaya.lengkap}
-        Belum masuk ranking karena jawaban belum lengkap.
+        Belum masuk Urutan Prioritas karena jawaban belum lengkap.
       {:else if barisSaya}
-        Peringkat dari {jumlahLengkap} anak yang jawabannya lengkap.
+        Urutan Prioritas dari {jumlahLengkap} anak yang jawabannya lengkap.
       {:else}
-        Ranking belum tersedia.
+        Urutan Prioritas belum tersedia.
       {/if}
     </p>
   </Card>

@@ -209,7 +209,7 @@
     ahpSiap = hasilAhp.ahpSiap;
     pesanAhp = hasilAhp.pesan;
 
-    // Saat offline: susun baris untuk ditampilkan, tetapi jangan hitung Yi/ranking
+    // Saat offline: susun baris untuk ditampilkan, tetapi jangan hitung Yi/Prioritas
     // dan jangan menulis ke hasil_perhitungan.
     if (!navigator.onLine) {
       const baris = susunMatriksKeputusan(anakList, kriteriaList, indikatorList, jawabanList)
@@ -282,7 +282,7 @@
 <div class="space-y-8">
   <!-- Header Halaman -->
   <PageHeader
-    title="Penilaian Anak & Perankingan MOORA"
+    title="Penilaian & Prioritas Anak"
     subtitle="Pilih kelas, lalu klik Lihat pada baris anak untuk membuka penilaian."
   >
     <svelte:fragment slot="action">
@@ -346,7 +346,7 @@
           <div class="flex items-start gap-2.5 flex-1">
             <AlertCircle class="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
             <p class="text-xs font-medium text-amber-800 leading-relaxed">
-              {pesanAhp} Nilai Yi dan ranking belum dapat dihitung.
+              {pesanAhp} Nilai Yi dan Prioritas belum dapat dihitung.
             </p>
           </div>
           <a href="/kriteria" class="inline-flex items-center px-3 py-2 bg-amber-600 hover:bg-amber-700 text-white rounded-lg text-[11px] font-bold transition w-fit whitespace-nowrap">

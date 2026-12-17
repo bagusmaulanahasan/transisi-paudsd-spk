@@ -80,7 +80,7 @@
           bind:value={sortBy}
           placeholder=""
           options={[
-            { value: 'ranking', label: 'Urut: Ranking' },
+            { value: 'ranking', label: 'Urut: Prioritas' },
             { value: 'nama', label: 'Urut: Nama A-Z' }
           ]}
           className="w-40"
@@ -112,16 +112,6 @@
       </span>
     </div>
 
-    <!-- Bobot AHP yang dipakai -->
-    <div class="flex flex-wrap sm:columns-2 gap-2">
-      {#each kriteriaList as kriteria, index (kriteria.id)}
-        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider bg-slate-100 text-slate-600 border border-slate-200">
-          <InisialKriteria inisial={kriteria.inisial} nama={kriteria.nama} />: {formatAngka(bobot[index], 4)}
-          <span class="text-slate-400">({kriteria.jenis})</span>
-        </span>
-      {/each}
-    </div>
-
     {#if daftarBaris.length === 0}
       <EmptyState
         title="Belum ada data untuk dihitung"
@@ -137,8 +127,8 @@
             { key: 'identitas', label: labelIdentitas, class: 'w-24 lg:w-40' },
             { key: 'aksi_mobile', label: 'Aksi', class: 'text-center whitespace-nowrap lg:hidden' },
             ...kriteriaList.map(k => ({ key: 'k_' + k.id, label: k.inisial, inisial: k.inisial, nama: k.nama, class: 'text-center' })),
-            { key: 'yi', label: 'Nilai Yi', class: 'text-center whitespace-nowrap' },
-            { key: 'ranking', label: 'Ranking', class: 'text-center whitespace-nowrap' },
+            { key: 'yi', label: 'Skor Prioritas', class: 'text-center whitespace-nowrap' },
+            { key: 'ranking', label: 'Urutan Prioritas', class: 'text-center whitespace-nowrap' },
             { key: 'aksi', label: 'Aksi', class: 'text-center whitespace-nowrap hidden lg:table-cell' }
           ]}
           data={processedData.map((baris) => {
@@ -233,7 +223,7 @@
           <AlertCircle class="w-4 h-4 shrink-0 mt-0.5" />
           <div>
             <p>
-              {jumlahAnak - jumlahLengkap} anak belum lengkap menjawab seluruh indikator sehingga belum masuk ranking:
+              {jumlahAnak - jumlahLengkap} anak belum lengkap menjawab seluruh indikator sehingga belum masuk Prioritas:
             </p>
             <ul class="mt-1.5 space-y-0.5">
               {#each daftarBaris.filter((baris) => !baris.lengkap) as baris (baris.anak_id)}

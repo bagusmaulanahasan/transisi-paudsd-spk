@@ -42,6 +42,6 @@
     </div>
   </div>
   <p class="text-[11px] text-slate-400 font-medium leading-relaxed">
-    Nilai Yi dan ranking dihitung otomatis dari jawaban terbaru seluruh anak di kelas ini.
+    Skor dan Urutan Prioritas dihitung otomatis dari jawaban terbaru seluruh anak di kelas ini.
   </p>
 </Card>
